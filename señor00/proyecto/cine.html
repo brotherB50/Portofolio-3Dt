@@ -1,0 +1,42 @@
+<!doctype html><link rel="icon" href="data:," /><canvas></canvas>
+<script type="module">
+  import { studio } from './src/studio'
+  let c = document.querySelector('canvas'),
+    s = studio(c)
+  s.renderer.setSize(768, 960, false)
+  window.shoot = (n) => {
+    const t = n / 24
+    let f, a, p, y, d, st
+    if (n < 66) {
+      f = n / 66
+      a = -0.76 + 0.467 * f
+      p = -0.093 + f * 0.115
+      y = 1.094 + f * 0.092
+      d = 2.54 - 0.37 * f
+      st = 1
+    } else if (n < 126) {
+      f = (n - 66) / 60
+      a = 0.37 - 0.62 * f
+      p = 0.12 - 0.104 * f
+      y = 1.134 - 0.023 * f
+      d = 2.51 + 0.269 * f
+      st = 2
+    } else if (n < 186) {
+      f = (n - 126) / 60
+      a = -1.173 + 1.01 * f
+      p = 0.032 - 0.086 * f
+      y = 1.154
+      d = (4.95 - 0.17 * f) * 1.16
+      st = 4
+    } else {
+      f = (n - 186) / 54
+      a = 0.355 - 0.421 * f
+      p = -0.09 + 0.106 * f
+      y = 1.324 + 0.211 * f
+      d = 3.942 - 0.905 * f
+      st = 6
+    }
+    s.draw({ st, t: t + 0.96, d: d * Math.cos(p), y, a, h: d * Math.sin(p), Y: -0.092, snap: true })
+    return c.toDataURL('image/jpeg', 0.97).split(',')[1]
+  }
+</script>

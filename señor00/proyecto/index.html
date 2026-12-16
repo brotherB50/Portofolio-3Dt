@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Señor 00 — Beyond the Code · Badis Dadoush</title>
+    <meta
+      name="description"
+      content="Explora los proyectos de Badis Dadoush, estudiante de DAM, a través de diez capítulos interactivos protagonizados por el Señor 00."
+    />
+    <meta property="og:title" content="Señor 00 — Beyond the Code" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Un viaje por el código, la animación y los videojuegos de la mano del Señor 00."
+    />
+    <meta property="og:image" content="./portada.jpg" />
+    <meta name="theme-color" content="#06060b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%237534ec'/%3E%3Cpath d='M13 18h15v28H13zM36 18h15v28H36z' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <canvas id="screen" aria-label="Señor 00"></canvas>
+    <div id="grade"></div>
+    <div id="matrix" hidden></div>
+    <header>
+      <button id="brand" data-act="home" aria-label="Inicio">
+        <svg class="logo" aria-hidden="true" viewBox="0 0 84 54">
+          <defs>
+            <linearGradient id="lg" x1="0%" y1="100%" x2="95%" y2="0%">
+              <stop stop-color="#7730f5" />
+              <stop offset="1" stop-color="#ccacff" />
+            </linearGradient>
+          </defs>
+          <path
+            fill-rule="evenodd"
+            fill="url(#lg)"
+            d="M20 2h21l5 8-18 37-8 5H5L0 44 18 7Zm6 10L11 42h9l15-30Zm28-10h21l5 8-18 37-8 5H39l-5-8L52 7Zm6 10L45 42h9l15-30Z"
+          /></svg
+        ><span>Badis Dadoush</span>
+      </button>
+      <nav id="nav"></nav>
+    </header>
+    <main id="story" aria-live="polite"></main>
+    <div id="tools"></div>
+    <footer></footer>
+    <dialog id="modal" aria-labelledby="modalName"></dialog>
+    <div id="notice" role="status"></div>
+    <div id="load">
+      <div>&lt;00&gt;</div>
+      <output>0%</output>
+    </div>
+    <button hidden id="skip" data-act="skip">Omitir intro →</button>
+    <noscript>Activa JavaScript para explorar al Señor 00.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8" /><link rel="icon" href="data:," /><button>GLB</button>
+<script type="module">
+  import { exportCharacter } from './src/export'
+  window.generate = exportCharacter
+  document.querySelector('button').onclick = () => exportCharacter()
+</script>
